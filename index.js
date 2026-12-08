@@ -1,31 +1,26 @@
+const express = require('express');
 
-const http = require('http');
+const app = express();
+const port = Number(process.env.PORT || 3000);
 
-const PORT = Number(process.env.PORT || 3000);
+console.log('Starting Express server...');
+console.log('Node.js:', process.version);
+console.log('PORT:', port);
 
-console.log('Node.js application starting...');
-console.log('Node version:', process.version);
-console.log('Listening port:', PORT);
-
-const server = http.createServer((req, res) => {
-    res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8'
-    });
-
-    res.end(JSON.stringify({
+app.get('/', (req, res) => {
+    res.json({
         status: 'OK',
-        message: 'Enzonic Node.js is running',
+        message: 'Express server is running',
         node: process.version,
-        architecture: process.arch,
-        port: PORT
-    }, null, 2));
+        arch: process.arch,
+        port: port
+    });
 });
 
-server.on('error', (err) => {
-    console.error('Server error:', err);
-    process.exit(1);
+app.get('/health', (req, res) => {
+    res.status(200).send('OK');
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server successfully started on port ${PORT}`);
+app.listen(port, '0.0.0.0', () => {
+    console.log(`Express listening on 0.0.0.0:${port}`);
 });
